@@ -12,7 +12,7 @@
 
 以下是智力数字虚拟商店的实际网站截图和商品封面，仅用于展示。开源示例不附带商品文件。
 
-![智力数字虚拟商店 H5 首页首屏](docs/images/storefront-home.jpg)
+![智力数字虚拟商店 H5 首页全览](docs/images/storefront-home.jpg)
 
 | 职业生涯规划报告封面 | 职业生涯规划 PPT 封面 |
 | :---: | :---: |
