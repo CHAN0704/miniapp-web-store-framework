@@ -14,12 +14,12 @@
 
 ### 手机首页
 
-<img src="docs/images/storefront-mobile.jpg" width="414" alt="智力数字虚拟商店 H5 手机首页全览，含搜索、分类、服务横幅、页脚和底部导航">
+<img src="docs/images/storefront-mobile-redacted.jpg" width="414" alt="智力数字虚拟商店 H5 手机首页全览，含搜索、分类、服务横幅、页脚和底部导航">
 
 <details>
 <summary>查看桌面版首页</summary>
 
-![智力数字虚拟商店 H5 桌面首页](docs/images/storefront-home.jpg)
+![智力数字虚拟商店 H5 桌面首页](docs/images/storefront-home-redacted.jpg)
 
 </details>
 
