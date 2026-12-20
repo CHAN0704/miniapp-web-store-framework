@@ -1,0 +1,110 @@
+@use './styles/theme.scss' as *;
+@use './styles/reference.scss';
+@use './styles/appearance.scss';
+
+page {
+  background: #100d18;
+  color: $text-1;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue',
+    'Microsoft YaHei', sans-serif;
+  font-size: 28px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+image,
+scroll-view {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 40% at 80% 0%, rgba(139, 92, 246, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 0% 30%, rgba(109, 40, 217, 0.12), transparent 70%),
+    $bg-0;
+  padding-bottom: 40px;
+}
+
+.page--with-tabbar {
+  padding-bottom: 160px;
+}
+
+.container {
+  padding: 0 32px;
+}
+
+/* 通用文字 */
+.t-title {
+  font-size: 34px;
+  font-weight: 600;
+  color: $text-1;
+}
+.t-sub {
+  font-size: 24px;
+  color: $text-2;
+}
+.t-weak {
+  font-size: 22px;
+  color: $text-3;
+}
+
+/* 通用按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  border-radius: 48px;
+  background: $gradient-cta;
+  color: #1a1030;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 12px 40px rgba(139, 92, 246, 0.35);
+
+  &:active {
+    opacity: 0.88;
+    transform: scale(0.99);
+  }
+}
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  border-radius: 48px;
+  border: 1px solid $border-strong;
+  background: rgba(167, 139, 250, 0.08);
+  color: $primary-light;
+  font-size: 30px;
+
+  &:active {
+    background: rgba(167, 139, 250, 0.16);
+  }
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(167, 139, 250, 0.28) 20%,
+    rgba(167, 139, 250, 0.28) 80%,
+    transparent
+  );
+}
+
+
+[data-click-feedback] {
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .6s cubic-bezier(.22, 1, .36, 1), background-color .6s cubic-bezier(.22, 1, .36, 1), color .6s cubic-bezier(.22, 1, .36, 1);
+}
+input { caret-color: #d9bfff; }
+@media (prefers-reduced-motion: reduce) {
+  [data-click-feedback] { transition: none; }
+  .ct-preview, .ct-preview--closing { animation-duration: .01ms; }
+}

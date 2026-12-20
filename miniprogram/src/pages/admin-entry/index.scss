@@ -1,0 +1,7 @@
+.admin-entry { min-height: 100vh; }
+.admin-entry__fallback { padding: 90px 40px; text-align: center; }
+.admin-entry__title { display: block; font-size: 40px; font-weight: 600; color: var(--text-1); }
+.admin-entry__hint { display: block; margin-top: 24px; color: var(--text-2); font-size: 28px; line-height: 1.8; }
+.admin-entry__address { display: block; margin: 30px 0; color: var(--text-2); font-size: 24px; word-break: break-all; }
+.admin-entry__copy { margin-top: 36px; padding: 8px 24px; border-radius: 20px; background: #b791de; color: #21132e; font-size: 28px; }
+.admin-entry__retry { margin-top: 24px; color: var(--text-2); background: transparent; font-size: 26px; }

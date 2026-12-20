@@ -1,0 +1,55 @@
+{
+  "name": "zhili-mp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "智力数字虚拟商店 - 微信小程序",
+  "templateInfo": {
+    "name": "default",
+    "typescript": true,
+    "css": "sass",
+    "framework": "React"
+  },
+  "scripts": {
+    "dev": "taro build --type weapp --watch",
+    "dev:h5": "taro build --type h5 --watch",
+    "build": "taro build --type weapp",
+    "build:h5": "taro build --type h5"
+  },
+  "browserslist": [
+    "last 3 versions",
+    "Android >= 4.1",
+    "ios >= 8"
+  ],
+  "dependencies": {
+    "@babel/runtime": "^7.24.4",
+    "@tarojs/components": "4.3.3",
+    "@tarojs/helper": "4.3.3",
+    "@tarojs/plugin-framework-react": "4.3.3",
+    "@tarojs/plugin-platform-h5": "4.3.3",
+    "@tarojs/plugin-platform-weapp": "4.3.3",
+    "@tarojs/react": "4.3.3",
+    "@tarojs/runtime": "4.3.3",
+    "@tarojs/shared": "4.3.3",
+    "@tarojs/taro": "4.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.4",
+    "@babel/preset-env": "7.29.14",
+    "@babel/preset-react": "7.29.7",
+    "@babel/preset-typescript": "7.29.16",
+    "@pmmmwh/react-refresh-webpack-plugin": "0.5.17",
+    "@tarojs/cli": "4.3.3",
+    "@tarojs/webpack5-runner": "4.3.3",
+    "@types/node": "^22.5.0",
+    "@types/react": "^18.3.3",
+    "@types/webpack-env": "^1.18.5",
+    "babel-preset-taro": "4.3.3",
+    "postcss": "^8.4.41",
+    "react-refresh": "^0.14.2",
+    "sass": "^1.77.8",
+    "typescript": "^5.6.0",
+    "webpack": "5.91.0"
+  }
+}

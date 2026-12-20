@@ -1,0 +1,125 @@
+@use '../../styles/theme.scss' as *;
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  background: rgba(10, 6, 18, 0.94);
+  backdrop-filter: blur(28px);
+  border-top: 1px solid rgba(167, 139, 250, 0.1);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 110px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    height: 100%;
+    color: $text-3;
+
+    &--active {
+      color: $primary;
+    }
+  }
+
+  &__icon-wrap {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__label {
+    font-size: 22px;
+    color: inherit;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* ---- CSS 绘制的 tab 图标（无需图片资源） ---- */
+.ticon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  &--grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 34px;
+    height: 34px;
+    gap: 6px;
+    align-content: center;
+  }
+
+  &__roof {
+    width: 0;
+    height: 0;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-bottom: 10px solid currentColor;
+    margin-bottom: -1px;
+  }
+
+  &__house {
+    width: 18px;
+    height: 13px;
+    background: currentColor;
+    border-radius: 2px 2px 3px 3px;
+  }
+
+  &__sq {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    background: currentColor;
+  }
+
+  &__bubble {
+    width: 32px;
+    height: 26px;
+    border-radius: 10px 10px 10px 3px;
+    background: currentColor;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 21px;
+      bottom: -7px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid currentColor;
+      border-top: 8px solid transparent;
+    }
+  }
+
+  &__head {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: currentColor;
+    margin-bottom: 3px;
+  }
+
+  &__body {
+    width: 28px;
+    height: 14px;
+    border-radius: 14px 14px 4px 4px;
+    background: currentColor;
+  }
+}

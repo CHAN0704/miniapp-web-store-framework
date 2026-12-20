@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="format-detection" content="telephone=no,address=no" />
+    <meta name="theme-color" content="#08050F" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <title>数字商店示例</title>
+    <script>
+      try {
+        var storedTheme = JSON.parse(localStorage.getItem('demo_store_theme') || 'null');
+        var initialTheme = (storedTheme && storedTheme.data === 'light') || storedTheme === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = initialTheme;
+        document.documentElement.style.colorScheme = initialTheme === 'light' ? 'only light' : 'dark';
+        document.querySelector('meta[name="color-scheme"]').setAttribute('content', initialTheme === 'light' ? 'only light' : 'dark');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', initialTheme === 'light' ? '#faf9fc' : '#08050f');
+      } catch (_) {}
+    </script>
+    <script><%= htmlWebpackPlugin.options.script %></script>
+    <style>
+      :root[data-theme="light"] { color-scheme: only light; }
+      html[data-theme="light"], html[data-theme="light"] body { background: #faf9fc; color: #30213f; }
+      html[data-theme="light"] #app-loading { background: #faf9fc; color: #785b92; }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #08050f;
+        color: #f5f3ff;
+        min-height: 100%;
+      }
+      /* 首屏加载态，避免白屏 */
+      #app-loading {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(ellipse 70% 40% at 80% 0%, rgba(139, 92, 246, 0.22), transparent 70%),
+          #08050f;
+        font-family: -apple-system, 'PingFang SC', sans-serif;
+        letter-spacing: 4px;
+        font-size: 14px;
+        color: #a78bfa;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="app-loading">数字商店</div>
+    <script>
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var el = document.getElementById('app-loading');
+          if (el && document.getElementById('app').children.length > 0) el.remove();
+        }, 300);
+      });
+    </script>
+  </body>
+</html>

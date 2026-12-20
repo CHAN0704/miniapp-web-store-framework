@@ -1,0 +1,14 @@
+.tab-shell {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #100d18;
+}
+.tab-shell.theme-light { background: #faf9fc; }
+.tab-shell__panel { position: absolute; inset: 0; height: 100%; }
+.tab-shell__scroll { height: 100%; }
+// A single opaque bar stays mounted while the panels change beneath it.
+.tab-shell .tabbar { background: #100d18; backdrop-filter: none; }
+.tab-shell.theme-light .tabbar { background: #fcfaff; }
+.tab-shell .tabbar__item { transition: none; }

@@ -1,0 +1,92 @@
+@use '../../styles/theme.scss' as *;
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  background: #120a20;
+  flex-shrink: 0;
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+    overflow: hidden;
+  }
+
+  &--empty {
+    background: #120a20;
+  }
+
+  &__ph {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 78% 18%, rgba(167, 139, 250, 0.42), transparent 62%),
+      radial-gradient(circle at 18% 88%, rgba(91, 33, 182, 0.55), transparent 60%),
+      linear-gradient(140deg, #1b0f31 0%, #120a20 55%, #0b0616 100%);
+  }
+
+  &__glow {
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.25), transparent 70%);
+    filter: blur(10px);
+  }
+
+  &__icon {
+    position: relative;
+    font-size: 56px;
+    opacity: 0.92;
+    filter: saturate(0.85);
+  }
+
+  &--display {
+    background: #120a20;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* BOT-51: 必须压在模糊底之上。模糊底带 transform/filter，会生成层叠上下文，
+       在 z-index:auto 时反而盖住后面的 cover__bg，导致 contain 图看起来被裁切。 */
+    z-index: 1;
+  }
+
+  &__blur {
+    position: absolute;
+    inset: -16px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px);
+    transform: scale(1.1);
+    opacity: 0.55;
+    border-radius: inherit;
+    z-index: 0;
+  }
+
+  &--contain {
+    background: #120a20;
+  }
+
+  /* BOT-51: 按原图比例显示（详情 banner 用），整张图完整可见 */
+  &--natural {
+    height: auto !important;
+    overflow: hidden;
+  }
+
+  &__natural {
+    display: block;
+    width: 100%;
+    min-height: 1px;
+    height: auto;
+    border-radius: inherit;
+  }
+}

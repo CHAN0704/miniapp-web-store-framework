@@ -1,0 +1,218 @@
+@use '../../styles/theme.scss' as *;
+
+.category {
+  padding-bottom: 200px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// No horizontal translation or native page edge on category → product.
+.category-detail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1000;
+  background: #100d18;
+}
+.theme-light .category-detail { background: #faf9fc; }
+
+.c-head {
+  padding: 0 32px 24px;
+  padding-top: calc(24px + env(safe-area-inset-top));
+
+  &__title {
+    display: block;
+    font-size: 44px;
+    font-weight: 600;
+    color: $text-1;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+}
+
+.c-search {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 80px;
+  padding: 0 28px;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+
+  &__circle {
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(196, 181, 253, 0.7);
+    border-radius: 50%;
+  }
+
+  &__text {
+    font-size: 25px;
+    color: $text-3;
+  }
+}
+
+.c-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 0 24px;
+  gap: 20px;
+}
+
+/* 左侧 */
+.c-side {
+  width: 176px;
+  flex-shrink: 0;
+  height: 100%;
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 8px;
+    margin-bottom: 10px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid transparent;
+
+    &--active {
+      background: rgba(167, 139, 250, 0.13);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+  }
+
+  &__glyph {
+    font-size: 32px;
+    opacity: 0.9;
+  }
+
+  &__name {
+    font-size: 22px;
+    color: $text-2;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  &__item--active &__name {
+    color: $primary-light;
+    font-weight: 600;
+  }
+
+  &__bar {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 36px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #c4b5fd, #8b5cf6);
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.9);
+  }
+}
+
+/* 右侧 */
+.c-main {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+}
+
+.c-banner {
+  padding: 26px 24px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 70% 80% at 90% 10%, rgba(139, 92, 246, 0.3), transparent 70%),
+    linear-gradient(140deg, rgba(45, 28, 74, 0.8), rgba(18, 10, 32, 0.9));
+  border: 1px solid rgba(167, 139, 250, 0.16);
+
+  &__name {
+    display: block;
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-1;
+    margin-bottom: 8px;
+  }
+
+  &__sub {
+    display: block;
+    font-size: 21px;
+    line-height: 1.55;
+    color: rgba(167, 159, 184, 0.85);
+    white-space: pre-line;
+  }
+}
+
+.c-item {
+  display: flex;
+  gap: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(167, 139, 250, 0.1);
+  box-sizing: border-box;
+  overflow: hidden;
+  min-width: 0;
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-size: 27px;
+    font-weight: 500;
+    color: $text-1;
+    word-break: break-word;
+    @include ellipsis(1);
+  }
+
+  &__sub {
+    font-size: 20px;
+    color: $text-3;
+    margin-top: 6px;
+    @include ellipsis(2);
+  }
+
+  &__foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  &__price {
+    font-size: 28px;
+    font-weight: 600;
+    color: $primary-light;
+  }
+
+  &__unit {
+    font-size: 19px;
+    color: $text-3;
+    font-weight: 400;
+  }
+
+  &__sales {
+    font-size: 19px;
+    color: $text-3;
+  }
+}

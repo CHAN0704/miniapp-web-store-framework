@@ -1,0 +1,83 @@
+
+.customer-login {
+  position: relative; overflow: hidden; min-height: 100vh;
+  background: radial-gradient(ellipse 90% 50% at 50% -5%, #8f69b940, transparent 80%), #0d0915;
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
+}
+.login-aura { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(70px); width: 330px; height: 330px; }
+.login-aura--one { top: 70px; right: -150px; background: #c2a1f323; }
+.login-aura--two { top: 600px; left: -200px; background: #b38de01a; }
+.login-intro { position: relative; text-align: center; padding: 35px 30px 44px; }
+.login-emblem {
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; width: 100px; height: 100px; border-radius: 32px;
+  color: #f2e7ff; font-size: 62px; background: linear-gradient(135deg, #e6d2ff48, #a77ad21c);
+  border: 1px solid #e2c6ff50; box-shadow: inset 0 1px 0 #fff3, 0 12px 50px #bc8af327;
+}
+.login-eyebrow { display: block; color: #bea3d4; font-size: 18px; letter-spacing: 6px; margin-bottom: 20px; }
+.login-heading { display: block; color: #f5edff; font-size: 48px; font-weight: 600; letter-spacing: 3px; }
+.login-description { display: block; color: #ac9abb; font-size: 24px; margin-top: 15px; }
+.login-panel {
+  position: relative; width: calc(100% - 72px); max-width: 720px; margin: 0 auto; padding: 32px; border-radius: 32px;
+  background: linear-gradient(145deg, #f0dcff0d, #b48ad905);
+  border: 1px solid #dcc1fa26; box-shadow: inset 0 1px 0 #fff1, 0 24px 70px #0003;
+}
+.login-consent { display: flex; align-items: flex-start; gap: 12px; margin: 4px 0 30px; }
+.login-consent__check { flex: 0 0 42px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 2px solid #ba9bd1; border-radius: 10px; color: #2e183e; font-size: 28px; }
+.login-consent__check--on { background: #dcbdf3; border-color: #dcbdf3; }
+.login-consent__text { flex: 1; min-width: 0; font-size: 24px; line-height: 1.85; color: #c2b0d1; overflow-wrap: anywhere; }
+.login-consent__link { color: #e1c3f9; text-decoration: underline; padding: 6px 0; }
+.login-consent__hint { display: block; color: #b6a3c7; font-size: 21px; line-height: 1.65; margin-top: 8px; }
+.login-browse { position: relative; padding: 28px; margin: 4px auto; text-align: center; color: #d3b6e9; font-size: 25px; }
+.customer-login.theme-light .login-consent__text { color: #574565; }
+.customer-login.theme-light .login-consent__link, .customer-login.theme-light .login-browse { color: #704197; }
+.customer-login.theme-light .login-consent__hint { color: #75617f; }
+.login-tabs { display: flex; padding: 6px; margin-bottom: 32px; border-radius: 18px; background: #08050f6b; border: 1px solid #d6baff13; }
+.login-methods { display: flex; justify-content: center; gap: 26px; margin: -12px 0 24px; color: #9e8cae; font-size: 22px; }
+.login-method--active { color: #eddaff; }
+.login-code-row { display: flex; gap: 12px; margin-top: 14px; }
+.login-code-row .login-input { flex: 1; min-width: 0; }
+.login-code-btn { flex-shrink: 0; width: 190px; height: 90px; border-radius: 17px; color: #eddaff; background: #b38bd21a; border: 1px solid #d0abed24; font-size: 22px; }
+.login-tab { flex: 1; padding: 16px 0; text-align: center; color: #9e8cae; font-size: 26px; border: 1px solid transparent; border-radius: 14px; transition: background .6s, color .6s, border-color .6s; }
+.login-tab--active { background: linear-gradient(120deg,#e2c7ff25,#b38bd21a); border-color: #e0bfff30; color: #eddaff; box-shadow: 0 4px 14px #0002; }
+.login-fields { animation: login-content-in .6s cubic-bezier(.22,1,.36,1) both; }
+.login-field { margin-bottom: 25px; }
+.login-field__label { display: block; font-size: 24px; color: #cbb8dd; margin-bottom: 12px; }
+.login-field__hint { display: block; font-size: 20px; color: #9984ae; margin-top: 10px; }
+.login-input {
+  display: block; width: 100%; height: 90px; padding: 0 24px; border: 1px solid #d0abed24; border-radius: 17px; background: #100b1980;
+  font-size: 26px; color: #f2e7ff; box-sizing: border-box;
+  transition: border-color .6s, box-shadow .6s;
+}
+.login-input:focus-within { border-color: #dab6fc8c; box-shadow: 0 0 0 5px #d8b7fa0a; }
+.login-input .weui-input { height: 100%; line-height: normal; color: #f2e7ff; font-size: inherit; }
+.login-input .weui-input::placeholder { color: #7f6f90; }
+.login-password { position: relative; }
+.login-password .login-input { padding-right: 110px; }
+.login-password__toggle { position: absolute; right: 12px; top: 12px; padding: 17px 16px; font-size: 22px; line-height: 1.4; color: #d6b4f1; }
+.login-error { margin: 2px 0 24px; padding: 18px 20px; border-radius: 14px; background: #f7b7ce0b; border: 1px solid #f1b6cb20; color: #f2b6cb; font-size: 23px; animation: login-content-in .6s both; }
+.customer-login .login-submit {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 92px; margin-top: 32px; padding: 0;
+  border-radius: 20px; border: 1px solid #f7e5ff6b; font-size: 29px; font-weight: 600; letter-spacing: 3px;
+  color: #2d1b3e; background: linear-gradient(120deg, #eddbff, #d2adee 55%, #e8d0ff);
+  box-shadow: 0 10px 34px #c19ce52b, inset 0 1px 0 #fff9;
+}
+.login-submit::after { border: 0; }
+.login-submit[disabled="true"], .login-submit:disabled { opacity: .6; color: #4c365d; background: #ceb4e3; }
+.login-help { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; font-size: 21px; color: #8e7c9f; }
+.login-help__link { padding: 8px; color: #d5b6ef; }
+.customer-login .login-wechat {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  width: 100%; min-height: 84px; margin-top: 24px; padding: 12px 24px;
+  background: rgba(7, 193, 96, .08); border: 1px solid rgba(7, 193, 96, .24);
+  color: #e0f5e9; border-radius: 18px; font-size: 25px; line-height: 1.5;
+}
+.login-wechat::after { border: 0; }
+.login-wechat__icon { display: block; width: 42px; height: 42px; flex: 0 0 42px; }
+.customer-login .login-wechat[disabled="true"], .customer-login .login-wechat:disabled { opacity: .55; }
+.page.theme-light.customer-login .login-wechat { background: #f0faf4; color: #24633f; border-color: #c3e6d1; }
+.login-footer { position: relative; display: flex; gap: 16px; align-items: center; justify-content: center; padding: 40px 45px 0; color: #786487; font-size: 19px; }
+.login-footer__line { width: 36px; height: 1px; background: #c9a6e32b; }
+@keyframes login-content-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .login-fields, .login-error { animation: none; } }
+
+.login-update { padding: 22px; margin-bottom: 24px; border-radius: 18px; font-size: 25px; line-height: 1.65; background: rgba(165, 126, 214, .12); }

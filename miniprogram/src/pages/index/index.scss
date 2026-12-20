@@ -1,0 +1,539 @@
+@use '../../styles/theme.scss' as *;
+
+.home {
+  position: relative;
+}
+
+// Coordinates follow the 852 x 640 hero artwork rendered at 563 design pixels.
+// Keep the target on the heads, without covering the title or theme control.
+.home .hero__admin-hotspot {
+  position: absolute;
+  left: 61%;
+  top: 340px;
+  width: 29%;
+  height: 140px;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.home .hero__admin-hotspot::after, .home .brand-logo-entry::after { border: 0; }
+.home .brand-logo-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  line-height: 1;
+  background: transparent;
+  box-shadow: none;
+}
+.home.theme-light .hero__admin-hotspot { display: none; }
+
+/* ============ Hero ============ */
+.hero {
+  position: relative;
+  height: 660px;
+  padding-left: 40px;
+  padding-right: 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 62% 48% at 78% 26%, rgba(139, 92, 246, 0.38), transparent 68%),
+    radial-gradient(ellipse 40% 30% at 12% 12%, rgba(76, 29, 149, 0.3), transparent 70%),
+    linear-gradient(180deg, #17092e 0%, #0d0619 62%, #08050f 100%);
+}
+
+/* 抽象蝶翼光效 */
+.hero__art {
+  position: absolute;
+  right: -110px;
+  top: 60px;
+  width: 560px;
+  height: 560px;
+  background:
+    radial-gradient(ellipse 34% 62% at 34% 46%, rgba(196, 181, 253, 0.4), transparent 66%),
+    radial-gradient(ellipse 34% 62% at 68% 58%, rgba(139, 92, 246, 0.34), transparent 66%),
+    radial-gradient(circle at 50% 78%, rgba(245, 243, 255, 0.16), transparent 55%);
+  filter: blur(8px);
+  transform: rotate(-10deg);
+}
+
+.hero__streaks {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1px,
+    transparent 46px
+  );
+  mask-image: radial-gradient(ellipse 60% 60% at 70% 35%, #000 20%, transparent 75%);
+  opacity: 0.7;
+}
+
+.hero__brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand-logo {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+
+  &__spark {
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #ffffff, #c4b5fd 45%, #8b5cf6);
+    clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+    filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.85));
+
+    &--sm {
+      left: 30px;
+      top: 30px;
+      width: 20px;
+      height: 20px;
+      opacity: 0.85;
+    }
+  }
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &__cn {
+    font-size: 34px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 3px;
+    line-height: 1.28;
+    text-shadow: 0 0 24px rgba(167, 139, 250, 0.45);
+  }
+
+  &__en {
+    margin-top: 6px;
+    font-size: 15px;
+    color: rgba(196, 181, 253, 0.7);
+    letter-spacing: 3px;
+  }
+}
+
+.hero__title-wrap {
+  position: absolute;
+  left: 40px;
+  bottom: 150px;
+  right: 40px;
+}
+
+.hero__title {
+  display: block;
+  font-size: 60px;
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: 4px;
+  white-space: pre-line;
+  color: #ffffff;
+  text-shadow: 0 6px 40px rgba(88, 28, 135, 0.9), 0 0 60px rgba(167, 139, 250, 0.35);
+}
+
+.hero__rule {
+  width: 84px;
+  height: 2px;
+  margin: 26px 0 20px;
+  background: linear-gradient(90deg, rgba(196, 181, 253, 0.95), rgba(167, 139, 250, 0.05));
+}
+
+.hero__sub {
+  font-size: 28px;
+  color: rgba(226, 218, 255, 0.82);
+  letter-spacing: 4px;
+}
+
+/* ============ 搜索 ============ */
+.search-wrap {
+  position: relative;
+  margin-top: -58px;
+  padding: 0 40px;
+  z-index: 10;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  height: 100px;
+  padding: 0 12px 0 32px;
+  border-radius: 50px;
+  background: rgba(28, 18, 48, 0.82);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+
+  &--hover {
+    border-color: rgba(167, 139, 250, 0.45);
+  }
+
+  &__icon {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  &__circle {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(196, 181, 253, 0.8);
+    border-radius: 50%;
+  }
+
+  &__handle {
+    position: absolute;
+    left: 24px;
+    top: 26px;
+    width: 12px;
+    height: 2px;
+    background: rgba(196, 181, 253, 0.8);
+    transform: rotate(45deg);
+    border-radius: 2px;
+  }
+
+  &__placeholder {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: block;
+    margin-left: 20px;
+    font-size: 26px;
+    color: rgba(167, 159, 184, 0.75);
+    @include ellipsis(1);
+  }
+
+  &__go {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(139, 92, 246, 0.5);
+    flex-shrink: 0;
+  }
+
+  &__arrow {
+    width: 16px;
+    height: 16px;
+    border-top: 3px solid #241146;
+    border-right: 3px solid #241146;
+    transform: rotate(45deg) translate(-2px, 2px);
+  }
+}
+
+/* ============ 分类卡片 ============ */
+.cat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 36px;
+}
+
+.cat-card {
+  position: relative;
+  width: 48.5%;
+  height: 196px;
+  margin-bottom: 20px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(150deg, rgba(45, 28, 74, 0.72), rgba(18, 10, 32, 0.92));
+  border: 1px solid rgba(167, 139, 250, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  &--hover {
+    border-color: rgba(167, 139, 250, 0.4);
+    transform: scale(0.985);
+  }
+
+  &__cover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.95;
+  }
+
+  &__fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(18, 10, 32, 0.2) 0%,
+      rgba(18, 10, 32, 0.62) 38%,
+      rgba(18, 10, 32, 0.94) 56%,
+      rgba(18, 10, 32, 0.98) 100%
+    );
+  }
+
+  &__body {
+    position: absolute;
+    left: 42%;
+    right: 12px;
+    top: 0;
+    bottom: 0;
+    padding: 20px 0 16px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__name {
+    font-size: 25px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    @include ellipsis(1);
+  }
+
+  // 保留数据里的换行，最多显示两行，超出裁掉
+  &__sub {
+    font-size: 17px;
+    line-height: 1.55;
+    color: rgba(167, 159, 184, 0.9);
+    white-space: pre-line;
+    max-height: 53px;
+    overflow: hidden;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 181, 253, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(196, 181, 253, 0.08);
+  }
+
+  &__arrow-inner {
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid rgba(226, 218, 255, 0.9);
+    border-right: 2px solid rgba(226, 218, 255, 0.9);
+    transform: rotate(45deg) translate(-1px, 1px);
+  }
+}
+
+/* ============ 热销 ============ */
+.hot {
+  margin-top: 24px;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-1;
+  }
+
+  &__more {
+    font-size: 24px;
+    color: $text-3;
+  }
+
+  &__scroll {
+    white-space: nowrap;
+    width: 100%;
+  }
+}
+
+.hot-item {
+  display: inline-flex;
+  flex-direction: column;
+  width: 260px;
+  margin-right: 20px;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  vertical-align: top;
+
+  &__title {
+    margin-top: 14px;
+    font-size: 26px;
+    color: $text-1;
+    @include ellipsis(1);
+  }
+
+  &__price {
+    margin-top: 8px;
+    font-size: 28px;
+    font-weight: 600;
+    color: $primary-light;
+  }
+
+  &__unit {
+    font-size: 20px;
+    color: $text-3;
+    font-weight: 400;
+  }
+}
+
+/* ============ 定制 CTA ============ */
+.promo {
+  position: relative;
+  margin-top: 44px;
+  height: 240px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #2a1650 0%, #160c2a 55%, #0d0718 100%);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+
+  &__glow {
+    position: absolute;
+    right: -60px;
+    top: -80px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.42), transparent 65%);
+    filter: blur(14px);
+  }
+
+  &__crystal {
+    position: absolute;
+    right: 46px;
+    bottom: 30px;
+    width: 96px;
+    height: 120px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(167, 139, 250, 0.65) 45%, rgba(76, 29, 149, 0.4));
+    clip-path: polygon(50% 0%, 88% 34%, 72% 100%, 28% 100%, 12% 34%);
+    filter: drop-shadow(0 0 24px rgba(167, 139, 250, 0.8));
+    opacity: 0.9;
+  }
+
+  &__content {
+    position: relative;
+    padding: 34px 32px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__title {
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    background: linear-gradient(100deg, #ffffff, #d8ccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  &__sub {
+    margin-top: 12px;
+    font-size: 24px;
+    color: rgba(196, 181, 253, 0.75);
+  }
+
+  &__btn {
+    margin-top: 28px;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 68px;
+    padding: 0 30px;
+    border-radius: 34px;
+    background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.45);
+  }
+
+  &__btn-text {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1e1038;
+  }
+
+  &__btn-arrow {
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid #1e1038;
+    border-right: 2px solid #1e1038;
+    transform: rotate(45deg);
+  }
+}
+
+/* ============ 页脚 ============ */
+.footer-note {
+  padding: 40px 0 20px;
+  text-align: center;
+
+  &__text {
+    font-size: 22px;
+    color: rgba(107, 100, 120, 0.85);
+    letter-spacing: 1px;
+  }
+}
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 28px 16px;
+  padding: 24px 20px 28px;
+  border-top: 1px solid rgba(196, 181, 253, 0.15);
+  color: rgba(196, 181, 253, 0.62);
+  font-size: 24px;
+  text-align: center;
+}
+
+.site-footer__record {
+  display: block;
+  padding: 10px 8px;
+  scroll-margin-bottom: calc(152px + env(safe-area-inset-bottom));
+  color: rgba(196, 181, 253, 0.82);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.theme-light .site-footer__record { color: #72548a; }
+
+.site-footer__copyright {
+  color: rgba(196, 181, 253, 0.46);
+  font-size: 20px;
+}

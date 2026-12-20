@@ -1,0 +1,52 @@
+@use '../../styles/theme.scss' as *;
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 0 24px;
+
+  &--compact {
+    padding: 24px 0 16px;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__bar {
+    width: 8px;
+    height: 32px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #c4b5fd, #8b5cf6);
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.6);
+  }
+
+  &__text {
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-1;
+    letter-spacing: 1px;
+  }
+
+  &__action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__action-text {
+    font-size: 24px;
+    color: $text-3;
+  }
+
+  &__chevron {
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid $text-3;
+    border-right: 2px solid $text-3;
+    transform: rotate(45deg);
+  }
+}

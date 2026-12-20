@@ -1,0 +1,141 @@
+@use '../../styles/theme.scss' as *;
+
+.bind-phone {
+  min-height: 100vh;
+  background: $bg-0;
+}
+
+.bp-wrap {
+  padding: 32px 28px 80px;
+}
+
+.bp-card {
+  padding: 36px 28px 32px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+}
+
+.bp-card__title {
+  display: block;
+  font-size: 34px;
+  font-weight: 600;
+  color: $text-1;
+}
+
+.bp-card__label {
+  display: block;
+  font-size: 24px;
+  color: $text-3;
+}
+
+.bp-card__phone {
+  display: block;
+  margin-top: 16px;
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: $primary-light;
+}
+
+.bp-card__hint {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 28px;
+  font-size: 24px;
+  line-height: 1.6;
+  color: $text-3;
+}
+
+.bp-input {
+  display: block;
+  width: 100%;
+  height: 88px;
+  padding: 0 24px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  color: $text-1;
+  font-size: 30px;
+  box-sizing: border-box;
+}
+
+.bp-code-row {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.bp-input--code {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.bp-code-btn {
+  flex: 0 0 auto;
+  min-width: 200px;
+  padding: 0 22px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+.bp-code-btn__text {
+  font-size: 26px;
+  color: $primary-light;
+  white-space: nowrap;
+}
+
+.bp-code-btn--disabled {
+  opacity: 0.45;
+}
+
+.bp-notice {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: 24px;
+  color: #c4b5fd;
+}
+
+.bp-btn {
+  margin-top: 28px;
+  height: 92px;
+  border-radius: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+}
+
+.bp-btn__text {
+  font-size: 30px;
+  font-weight: 600;
+  color: #1e1038;
+}
+
+.bp-btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+}
+
+.bp-btn--ghost .bp-btn__text {
+  color: $primary-light;
+}
+
+.bp-btn--disabled {
+  opacity: 0.55;
+}
+
+.bp-link {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 26px;
+  color: $text-3;
+}

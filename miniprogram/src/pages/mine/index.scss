@@ -1,0 +1,231 @@
+@use '../../styles/theme.scss' as *;
+
+.mine {
+  padding-bottom: 120px;
+}
+
+/* 用户卡 */
+.m-hero {
+  position: relative;
+  padding: 40px 40px 48px;
+  padding-top: calc(40px + env(safe-area-inset-top));
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 0%, rgba(139, 92, 246, 0.35), transparent 70%),
+    linear-gradient(180deg, #17092e 0%, #0b0616 100%);
+
+  &__glow {
+    position: absolute;
+    right: -60px;
+    top: -100px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.28), transparent 66%);
+    filter: blur(18px);
+  }
+}
+
+.m-user {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  &--guest { min-height: 128px; cursor: pointer; }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    display: block;
+    font-size: 38px;
+    font-weight: 600;
+    color: $text-1;
+  }
+
+  &__id {
+    display: block;
+    margin-top: 8px;
+    font-size: 21px;
+    color: rgba(167, 159, 184, 0.8);
+    letter-spacing: 1px;
+  }
+}
+
+.m-avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, rgba(196, 181, 253, 0.35), rgba(76, 29, 149, 0.6));
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.35);
+
+  &__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__glyph {
+    font-size: 48px;
+    color: $primary-light;
+  }
+}
+
+.m-balance {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 40px;
+  padding: 28px 0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+
+  &__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__num {
+    font-size: 40px;
+    font-weight: 600;
+    color: $primary-light;
+  }
+
+  &__label {
+    font-size: 21px;
+    color: $text-3;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(167, 139, 250, 0.16);
+  }
+}
+
+/* 订单入口 */
+.m-orders {
+  margin-top: 32px;
+  padding: 26px 24px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(167, 139, 250, 0.13);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 600;
+    color: $text-1;
+  }
+
+  &__more {
+    font-size: 22px;
+    color: $text-3;
+  }
+
+  &__grid {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.m-entry {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  &__glyph {
+    font-size: 40px;
+    color: $primary;
+    line-height: 1;
+  }
+
+  &__label {
+    font-size: 22px;
+    color: $text-2;
+  }
+}
+
+/* 工具列表 */
+.m-tools {
+  margin-top: 28px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(167, 139, 250, 0.1);
+  overflow: hidden;
+}
+
+.m-tool {
+  display: flex;
+  align-items: center;
+  padding: 30px 24px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.07);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__label {
+    display: block;
+    font-size: 28px;
+    color: $text-1;
+  }
+
+  &__desc {
+    display: block;
+    margin-top: 6px;
+    font-size: 21px;
+    color: $text-3;
+  }
+
+  &__chevron {
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid $text-3;
+    border-right: 2px solid $text-3;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-left: 20px;
+  }
+}
+
+.m-version {
+  display: block;
+  margin-top: 48px;
+  text-align: center;
+  font-size: 20px;
+  color: rgba(107, 100, 120, 0.8);
+  letter-spacing: 1px;
+}
+
+.m-login { padding: 14px 19px; font-size: 23px; flex-shrink: 0; border-radius: 30px; color: #f0dcff; background: linear-gradient(120deg, #ddbcff28, #b389d61a); border: 1px solid #ddbcff40; }
+.m-logout { margin-top: 28px; padding: 24px; border: 1px solid #d4b6ef24; border-radius: 20px; text-align: center; color: #c4abd9; font-size: 25px; background: #d4b6ef08; }
+
+.m-phone-bind { padding: 28rpx; background: #faf7ff; border-radius: 24rpx; margin: 16rpx; input, taro-input-core { background: #fff; border-radius: 14rpx; padding: 20rpx; font-size: 26rpx; } button { background: #eee4fa; color: #765391; border-radius: 16rpx; font-size: 25rpx; margin-top: 16rpx; } &__code { display: flex; align-items: center; gap: 12rpx; margin-top: 16rpx; input, taro-input-core { flex: 1; min-width: 0; } button { margin: 0; flex-shrink: 0; } } &__notice { display: block; color: #87649e; font-size: 24rpx; margin-top: 14rpx; } }
+
+/* BOT-49: phone bind moved to /pages/bind-phone; keep old rules inert */
+.m-phone-bind { display: none !important; }

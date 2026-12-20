@@ -1,0 +1,329 @@
+// 数字商店示例 — 数据模型
+// SQLite 起步；切 PostgreSQL 只需把 provider 改为 "postgresql" 并换 DATABASE_URL。
+// 注意：SQLite 不支持原生 JSON / 数组，复杂结构统一用 String 存 JSON，读取时 parse。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// 用户。同时承载买家与管理员：管理员只是 role=ADMIN 且带 username/passwordHash。
+model User {
+  id           String   @id @default(cuid())
+  openid       String   @unique
+  username     String?  @unique
+  email        String?  @unique
+  verifiedPhone String? @unique
+  authVersion  Int      @default(0)
+  passwordHash String   @default("")
+  nickname     String   @default("")
+  avatar       String   @default("")
+  phone        String   @default("")
+  role         String   @default("USER") // USER | ADMIN
+  status       String   @default("ACTIVE") // ACTIVE | BANNED | DELETED
+  deletedAt    DateTime?
+  balance      Int      @default(0) // 余额，单位：分
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders       Order[]
+  reportProjects ReportProject[]
+  reportAttachments ReportAttachment[]
+  favorites    Favorite[]
+
+  @@index([role])
+}
+
+model VerificationCode {
+  id         String   @id @default(cuid())
+  target     String
+  channel    String   // EMAIL | SMS
+  purpose    String   // REGISTER | LOGIN | RESET_PASSWORD
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int      @default(0)
+  usedAt     DateTime?
+  createdAt  DateTime @default(now())
+
+  @@index([target, channel, purpose, createdAt])
+}
+
+/// 服务分类（首页九宫格 + 分类页）
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  subtitle  String   @default("") // 卡片副标题，如「服务器部署、域名配置」
+  icon      String   @default("") // 图标 URL 或内置 key
+  cover     String   @default("") // 首页卡片背景图
+  sort      Int      @default(0)
+  status    String   @default("ON") // ON | OFF
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  services  Service[]
+
+  @@index([sort])
+}
+
+/// 可售卖的服务 / 虚拟资料
+model Service {
+  id            String   @id @default(cuid())
+  categoryId    String
+  title         String
+  subtitle      String   @default("") // 一句话卖点
+  cover         String   @default("") // 列表封面
+  banner        String   @default("") // 详情页大图
+  price         Int      @default(0) // 单位：分
+  originalPrice Int      @default(0) // 划线价，0 表示不展示
+  unit          String   @default("次") // 计价单位：次 / 份 / 套
+  tags          String   @default("[]") // JSON: ["高精度标准","快速交付"]
+  summary       String   @default("") // 服务介绍正文
+  features      String   @default("[]") // JSON: [{icon,title,desc}]
+  gallery       String   @default("[]") // JSON: [url]
+  caseStudies   String   @default("[]") // JSON: [{title,desc,image}]
+  faqs          String   @default("[]") // JSON: [{q,a}]
+  deliveryType  String   @default("AUTO") // AUTO | MANUAL | AI_REPORT
+  revisionPrice Int      @default(200) // AI 报告额外修改价格，分
+  deliveryTemplate String @default("[]") // JSON: [{title, items:[{label,value}]}]
+  deliveryNote  String   @default("")
+  duration      String   @default("1-3 个工作日")
+  stock         Int      @default(-1) // -1 表示不限量
+  sales         Int      @default(0)
+  salesOffset   Int      @default(0) // BOT-50 前台显示销量 = sales + salesOffset；真实销量仍只增 sales
+  sort          Int      @default(0)
+  status        String   @default("ON_SALE") // ON_SALE | OFF_SHELF
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  category      Category @relation(fields: [categoryId], references: [id])
+  orders        Order[]
+  reportProjects ReportProject[]
+  deliveryItems  String   @default("[]") // BOT-46 JSON DeliveryItem[]
+  favorites      Favorite[]
+
+  @@index([categoryId])
+  @@index([status, sort])
+}
+
+/// 订单
+model Order {
+  id           String   @id @default(cuid())
+  orderNo      String   @unique
+  userId       String
+  serviceId    String
+
+  // 下单快照：商品改价/改名不影响历史订单
+  serviceTitle String
+  serviceCover String   @default("")
+  price        Int
+  quantity     Int      @default(1)
+  amount       Int // = price * quantity
+  deliveryType String   @default("AUTO")
+
+  status       String   @default("PENDING") // PENDING | PAID | DELIVERED | COMPLETED | CANCELLED | REFUNDED
+  payMethod    String   @default("") // wechat | alipay | balance
+  paidAt       DateTime?
+  completedAt  DateTime?
+  cancelledAt  DateTime?
+  cancelReason String   @default("") // TIMEOUT | USER | REPLACED | "" (legacy)
+  deletedByUser Boolean @default(false) // buyer soft delete; admin still sees it
+
+  remark       String   @default("")
+  contact      String   @default("") // 买家联系方式（微信号/手机号），便于人工交付
+  expireAt     DateTime
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user         User     @relation(fields: [userId], references: [id])
+  service      Service  @relation(fields: [serviceId], references: [id])
+  delivery     OrderDelivery?
+  payments     PaymentRecord[]
+  reportVersion ReportVersion?
+  deliveryItems OrderDeliveryItem[]
+
+  @@index([userId, status])
+  @@index([status, createdAt])
+  @@index([status, cancelledAt])
+}
+
+/// 一单一条交付记录；人工补发覆盖原记录并留痕 note
+model OrderDelivery {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  type      String   @default("TEXT") // CODE | LINK | FILE | TEXT
+  content   String   @default("{}") // JSON 结构见 docs/API.md
+  operator  String   @default("SYSTEM") // SYSTEM 或管理员用户名
+  viewedAt  DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order     Order    @relation(fields: [orderId], references: [id])
+}
+
+/// 支付流水，一次下单可能多次尝试支付
+model PaymentRecord {
+  id        String   @id @default(cuid())
+  orderId   String
+  provider  String   @default("mock")
+  tradeNo   String   @default("")
+  amount    Int
+  status    String   @default("SUCCESS") // SUCCESS | FAILED | PENDING
+  raw       String   @default("") // 原始回调报文，便于对账
+  createdAt DateTime @default(now())
+
+  order     Order    @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+}
+
+/// 键值配置：客服、公告、首页 banner、支付开关
+model Setting {
+  key       String   @id
+  value     String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+/// 报告源文件及正式交付文件均保存在私有目录，不能经 /uploads 访问。
+model ReportProject {
+  id               String @id @default(cuid())
+  userId           String
+  serviceId        String
+  title            String @default("职业生涯规划报告")
+  initialPrice     Int
+  freeRevisionUsed Boolean @default(false)
+  busy             Boolean @default(true)
+  hiddenAt         DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  user             User @relation(fields: [userId], references: [id])
+  service          Service @relation(fields: [serviceId], references: [id])
+  versions         ReportVersion[]
+  @@index([userId, createdAt])
+}
+
+model ReportVersion {
+  id            String @id @default(cuid())
+  projectId     String
+  number        Int
+  kind          String // INITIAL | FREE | PAID
+  requirements  String
+  attachments   String @default("[]") // private attachment IDs
+  status        String @default("QUEUED") // WAITING_PAYMENT | QUEUED | RUNNING | READY | FAILED
+  progressStage String @default("QUEUED") // SECURITY | WRITING | COVER | LAYOUT | READY
+  orderId       String? @unique
+  quotedPrice   Int
+  pageCount     Int @default(0)
+  error         String @default("")
+  safetyApproved Boolean @default(false)
+  usageNotice   String @default("")
+  attempts      Int @default(0)
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  project       ReportProject @relation(fields: [projectId], references: [id])
+  order         Order? @relation(fields: [orderId], references: [id])
+  @@unique([projectId, number])
+  @@index([status, createdAt])
+}
+
+model ReportAttachment {
+  id        String @id @default(cuid())
+  userId    String
+  name      String
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id])
+  @@index([userId, createdAt])
+}
+
+/// 审计仅记录分类/动作和摘要，不记录 API 密钥、签名下载 URL 或模型原始回复。
+model ReportAudit {
+  id        String @id @default(cuid())
+  actorId   String
+  event     String
+  category  String @default("")
+  projectId String @default("")
+  versionId String @default("")
+  detail    String @default("")
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+}
+
+/// Website visits: only HMAC digests are stored; guest means no valid customer/admin session.
+model SiteVisitor {
+  ipHash     String   @id
+  views      Int      @default(0)
+  guestViews Int      @default(0)
+  firstSeen  DateTime @default(now())
+  lastSeen   DateTime @default(now())
+}
+
+model SiteVisitDay {
+  day        String
+  ipHash     String
+  views      Int @default(0)
+  guestViews Int @default(0)
+
+  @@id([day, ipHash])
+  @@index([day, guestViews])
+}
+/// Private uploaded delivery file (never in a public web directory).
+model DeliveryAsset {
+  id           String   @id @default(cuid())
+  kind         String   // FILE | VIDEO | IMAGE
+  originalName String
+  mime         String
+  ext          String
+  size         Int
+  sha256       String
+  storageKey   String   @unique // relative path under DELIVERY_ASSET_DIR
+  createdAt    DateTime @default(now())
+  items        OrderDeliveryItem[]
+  @@index([createdAt])
+}
+
+/// What a paid order shows on its detail page. PRODUCT rows are a snapshot taken at payment; MANUAL rows are admin re-sends.
+model OrderDeliveryItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  source    String   // PRODUCT | MANUAL
+  sourceKey String   // product:<itemId> | manual:<cuid>; unique per order -> idempotent snapshot
+  type      String   // LINK | FILE | VIDEO | IMAGE | TEXT
+  title     String   @default("")
+  url       String   @default("")
+  assetId   String?
+  text      String   @default("")
+  sort      Int      @default(0)
+  createdAt DateTime @default(now())
+  order     Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  asset     DeliveryAsset? @relation(fields: [assetId], references: [id])
+  @@unique([orderId, sourceKey])
+  @@index([orderId, sort])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  serviceId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  service   Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  @@unique([userId, serviceId])
+  @@index([userId, createdAt])
+}
+
+/// BOT-48 order lifecycle audit (timeout sweeps, purges, late payments). No buyer PII.
+model OrderAudit {
+  id        String   @id @default(cuid())
+  event     String
+  detail    String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([event, createdAt])
+}

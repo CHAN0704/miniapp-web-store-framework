@@ -1,0 +1,423 @@
+@use '../../styles/theme.scss' as *;
+
+.checkout {
+  position: relative;
+  padding-bottom: 80px;
+}
+
+/* 顶部光效 */
+.ck-hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 420px;
+  overflow: hidden;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 72% 10%, rgba(139, 92, 246, 0.35), transparent 70%),
+    linear-gradient(180deg, #150a29 0%, #0a0514 70%, #08050f 100%);
+
+  &__glow {
+    position: absolute;
+    right: -40px;
+    top: -60px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.35), transparent 65%);
+    filter: blur(24px);
+  }
+
+  &__crystal {
+    position: absolute;
+    right: 90px;
+    top: 30px;
+    width: 90px;
+    height: 130px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(178, 150, 255, 0.7) 45%, rgba(76, 29, 149, 0.35));
+    clip-path: polygon(50% 0%, 84% 32%, 68% 100%, 32% 100%, 16% 32%);
+    filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.9));
+    opacity: 0.92;
+  }
+}
+
+.ck-body {
+  position: relative;
+  z-index: 2;
+  padding-top: 8px;
+}
+
+/* ============ 商品卡 ============ */
+.ck-product {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(36, 24, 60, 0.72);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    display: block;
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-1;
+    margin-bottom: 10px;
+  }
+
+  &__desc {
+    display: block;
+    font-size: 22px;
+    line-height: 1.55;
+    color: rgba(167, 159, 184, 0.9);
+    @include ellipsis(2);
+  }
+
+  &__tag {
+    display: inline-flex;
+    margin-top: 14px;
+    padding: 5px 16px;
+    border-radius: 16px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+  }
+
+  &__tag-text {
+    font-size: 19px;
+    color: $primary-light;
+  }
+
+  &__price {
+    flex: 0 0 auto;
+    min-width: 116px;
+    max-width: 30%;
+    padding-top: 2px;
+    text-align: right;
+    font-size: 38px;
+    font-weight: 600;
+    color: $primary-light;
+    text-shadow: 0 0 24px rgba(167, 139, 250, 0.45);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .ck-product { gap: 12px; padding: 20px; }
+  .ck-product > .cover { width: 140px !important; height: 140px !important; }
+  .ck-product__price { min-width: 88px; font-size: 32px; }
+  .ck-product__title { font-size: 29px; }
+  .ck-product__desc { font-size: 20px; }
+}
+
+/* ============ 区块 ============ */
+.ck-section {
+  margin-top: 40px;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  &__bar {
+    width: 8px;
+    height: 32px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #c4b5fd, #8b5cf6);
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.6);
+  }
+
+  &__title {
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-1;
+    letter-spacing: 1px;
+  }
+
+  &__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__no {
+    font-size: 21px;
+    color: $text-3;
+  }
+
+  &__copy {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(167, 139, 250, 0.55);
+    border-radius: 5px;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: -6px;
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(167, 139, 250, 0.35);
+      border-radius: 5px;
+    }
+  }
+}
+
+/* 订单行 */
+.ck-rows {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  overflow: hidden;
+}
+
+.ck-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 24px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+
+  &--last {
+    border-bottom: none;
+  }
+
+  &__label {
+    font-size: 26px;
+    color: $text-2;
+  }
+
+  &__value {
+    font-size: 26px;
+    color: $text-1;
+    max-width: 60%;
+    text-align: right;
+    @include ellipsis(2);
+  }
+}
+
+/* 支付方式 */
+.ck-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ck-method {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  transition: all 0.18s;
+
+  &--active {
+    background: rgba(139, 92, 246, 0.14);
+    border-color: rgba(167, 139, 250, 0.55);
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.25), 0 10px 30px rgba(139, 92, 246, 0.18);
+  }
+
+  &__logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__logo-text {
+    font-size: 32px;
+    font-weight: 600;
+    color: #0d0718;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__name {
+    font-size: 29px;
+    font-weight: 500;
+    color: $text-1;
+  }
+
+  &__badge {
+    padding: 2px 12px;
+    border-radius: 12px;
+    background: rgba(167, 139, 250, 0.28);
+  }
+
+  &__badge-text {
+    font-size: 18px;
+    color: $primary-light;
+  }
+
+  &__desc {
+    display: block;
+    margin-top: 6px;
+    font-size: 21px;
+    color: $text-3;
+  }
+}
+
+.ck-radio {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(167, 139, 250, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &--on {
+    border-color: $primary;
+    background: rgba(167, 139, 250, 0.12);
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
+  }
+
+  &__dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+  }
+}
+
+/* 合计 */
+.ck-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 36px;
+  padding: 30px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(167, 139, 250, 0.12);
+
+  &__label {
+    font-size: 30px;
+    color: $text-1;
+  }
+
+  &__amount {
+    font-size: 48px;
+    font-weight: 600;
+    color: $primary-light;
+    text-shadow: 0 0 26px rgba(167, 139, 250, 0.45);
+  }
+}
+
+/* 支付按钮 */
+.ck-pay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100px;
+  margin-top: 28px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 100%);
+  box-shadow: 0 16px 44px rgba(139, 92, 246, 0.5);
+
+  &:active {
+    opacity: 0.9;
+  }
+
+  &--disabled {
+    opacity: 0.6;
+  }
+
+  &__shield {
+    width: 30px;
+    height: 34px;
+    background: #2a1450;
+    clip-path: polygon(50% 0%, 100% 20%, 100% 58%, 50% 100%, 0% 58%, 0% 20%);
+  }
+
+  &__text {
+    font-size: 34px;
+    font-weight: 600;
+    color: #1e1038;
+    letter-spacing: 2px;
+  }
+}
+
+/* 安全提示 */
+.ck-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+
+  &__line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.35));
+  }
+
+  &__badge {
+    width: 20px;
+    height: 22px;
+    background: rgba(167, 139, 250, 0.7);
+    clip-path: polygon(50% 0%, 100% 20%, 100% 58%, 50% 100%, 0% 58%, 0% 20%);
+  }
+
+  &__text {
+    font-size: 21px;
+    color: $text-3;
+    letter-spacing: 1px;
+  }
+}
+
+.ck-ios-note, .ck-ios-action {
+  display: block;
+  margin: 22px 10px 0;
+  color: $text-2;
+  font-size: 24px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.ck-ios-note--error {
+  padding: 18px 22px;
+  border-radius: 16px;
+  color: #ffceb2;
+  background: rgba(233, 139, 90, .10);
+}
+.ck-ios-action { text-align: center; padding: 12px 0; color: $primary-light; }
+.theme-light .ck-ios-note, .theme-light .ck-ios-action { color: #644784; }
+.theme-light .ck-ios-note--error { color: #943d20; }
+.ck-apple-icon {
+  width: 66px; height: 66px; flex-shrink: 0; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; background: #17151c;
+}
+.ck-apple-bag {
+  width: 31px; height: 26px; border: 3px solid #fff; border-radius: 6px;
+  margin-top: 8px; position: relative;
+  &::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); top: -14px;
+    border: 3px solid #fff; border-bottom: 0; width: 13px; height: 11px; border-radius: 10px 10px 0 0; }
+}

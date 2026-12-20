@@ -1,0 +1,9 @@
+{
+  "projectname": "miniapp-web-store-framework",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "dist-weapp/",
+  "setting": {
+    "urlCheck": true
+  }
+}

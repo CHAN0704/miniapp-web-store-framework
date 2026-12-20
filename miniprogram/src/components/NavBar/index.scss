@@ -1,0 +1,62 @@
+@use '../../styles/theme.scss' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(8, 5, 15, 0.86);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+
+  &--transparent {
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: none;
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 32px;
+  }
+
+  &__back {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  &__arrow {
+    width: 18px;
+    height: 18px;
+    border-left: 3px solid #f5f3ff;
+    border-bottom: 3px solid #f5f3ff;
+    transform: rotate(45deg) translate(2px, -2px);
+    border-radius: 1px;
+  }
+
+  &__title {
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-1;
+    letter-spacing: 1px;
+    @include ellipsis(1);
+  }
+}

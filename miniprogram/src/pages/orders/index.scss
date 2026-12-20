@@ -1,0 +1,228 @@
+@use '../../styles/theme.scss' as *;
+
+.orders {
+  padding-bottom: 60px;
+}
+
+/* Tab 栏 */
+.o-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8, 5, 15, 0.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.1);
+  white-space: nowrap;
+
+  &__inner {
+    display: flex;
+    padding: 0 20px;
+  }
+}
+
+.o-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 96px;
+  padding: 0 30px;
+  flex-shrink: 0;
+
+  &__text {
+    font-size: 27px;
+    color: $text-3;
+  }
+
+  &--active &__text {
+    color: $primary-light;
+    font-weight: 600;
+  }
+
+  &__count {
+    font-size: 18px;
+    color: $primary-light;
+    background: rgba(167, 139, 250, 0.2);
+    border-radius: 12px;
+    padding: 1px 8px;
+  }
+
+  &__line {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #c4b5fd, #8b5cf6);
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.8);
+  }
+}
+
+/* 订单卡 */
+.o-card {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(167, 139, 250, 0.13);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+  }
+
+  &__no {
+    font-size: 21px;
+    color: $text-3;
+    letter-spacing: 0.5px;
+  }
+
+  &__status {
+    font-size: 23px;
+    font-weight: 500;
+
+    &--pending {
+      color: #fbbf24;
+    }
+    &--paid {
+      color: $primary-light;
+    }
+    &--delivered,
+    &--completed {
+      color: #4ade80;
+    }
+    &--cancelled,
+    &--refunded {
+      color: $text-3;
+    }
+  }
+
+  &__body {
+    display: flex;
+    gap: 18px;
+    padding: 22px 0;
+    align-items: center;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    display: block;
+    font-size: 28px;
+    font-weight: 500;
+    color: $text-1;
+    @include ellipsis(1);
+  }
+
+  &__meta {
+    display: block;
+    margin-top: 8px;
+    font-size: 21px;
+    color: $text-3;
+  }
+
+  &__amount {
+    font-size: 30px;
+    font-weight: 600;
+    color: $primary-light;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid rgba(167, 139, 250, 0.08);
+  }
+
+  &__hint {
+    font-size: 21px;
+    color: $text-3;
+    flex: 1;
+    @include ellipsis(1);
+  }
+
+  &__btn {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    background: rgba(167, 139, 250, 0.1);
+  }
+
+  &__btn-text {
+    font-size: 23px;
+    color: $primary-light;
+  }
+}
+
+.o-empty-btn {
+  margin-top: 32px;
+  padding: 18px 48px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+
+  &__text {
+    font-size: 27px;
+    font-weight: 600;
+    color: #1e1038;
+  }
+}
+
+/* BOT-48 / BOT-49 */
+.o-card__status--timeout { color: #9a9a9a; }
+.o-card__btn--disabled { opacity: 0.45; filter: grayscale(1); pointer-events: none; }
+.o-card__foot { gap: 16px; }
+.o-card__hint { line-height: 1.4; padding-right: 8px; }
+.o-card__btn--delete {
+  flex: 0 0 auto;
+  padding: 6px 18px;
+  min-height: 0;
+  height: auto;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: rgba(139, 92, 246, 0.12);
+  box-shadow: none;
+}
+.o-card__btn--delete .o-card__btn-text {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #c4b5fd;
+  line-height: 1.2;
+}
+
+/* BOT-49b: vertical centering for order action buttons */
+.o-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-sizing: border-box;
+}
+.o-card__btn .o-card__btn-text { line-height: 1; display: block; }
+.o-card__btn--delete {
+  height: 52px;
+  padding: 0 22px;
+  font-size: 20px;
+}
+.o-card__foot { align-items: center; }
+.o-card__actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
+.o-card__actions .o-card__btn { padding: 12px 20px; }
+.o-card__foot { flex-wrap: wrap; }
+.o-card__hint { flex-basis: 220px; min-width: 0; }
+.o-card__actions { margin-left: auto; }
+.orders .o-card__cancel {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: 0; padding: 12px 20px; min-height: 0; height: auto;
+  border-radius: 30px; font-size: 23px; line-height: 1;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  background: transparent; color: $text-3; box-shadow: none;
+}
