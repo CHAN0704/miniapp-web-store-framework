@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="470" viewBox="0 0 1180 470" role="img" aria-labelledby="t d">
+  <title id="t">管理后台的四步运营流程</title>
+  <desc id="d">先建立分类、填写商品与价格，再布置首页并到前台检查。订单产生后，按状态处理待人工交付的订单。</desc>
+  <rect width="1180" height="470" rx="32" fill="#f5f1fc"/>
+  <rect x="40" y="40" width="5" height="84" rx="2.5" fill="#8154c3"/>
+  <g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+    <text x="66" y="70" font-size="40" font-weight="700" fill="#201438">管理后台</text>
+    <text x="66" y="113" font-size="23" fill="#605474">从配置商品到核对前台与交付</text>
+    <g fill="#fff" stroke="#dfd4ef" stroke-width="2">
+      <rect x="40" y="158" width="240" height="202" rx="24"/>
+      <rect x="326" y="158" width="240" height="202" rx="24"/>
+      <rect x="612" y="158" width="240" height="202" rx="24"/>
+      <rect x="898" y="158" width="240" height="202" rx="24"/>
+    </g>
+    <g fill="#7852b0" font-size="22" font-weight="700">
+      <text x="63" y="206">01</text><text x="349" y="206">02</text>
+      <text x="635" y="206">03</text><text x="921" y="206">04</text>
+    </g>
+    <g font-size="28" font-weight="700" fill="#201438">
+      <text x="63" y="259">分类管理</text><text x="349" y="259">商品管理</text>
+      <text x="635" y="259">首页装修</text><text x="921" y="259">订单与交付</text>
+    </g>
+    <g font-size="19" fill="#605474">
+      <text x="63" y="309">先建商品分类</text><text x="349" y="309">填价格、封面并上架</text>
+      <text x="635" y="309">选展示商品并核对前台</text><text x="921" y="309">按订单状态处理</text>
+    </g>
+    <g stroke="#8154c3" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M290 258h25m-8-7 8 7-8 7"/><path d="M576 258h25m-8-7 8 7-8 7"/><path d="M862 258h25m-8-7 8 7-8 7"/>
+    </g>
+    <text x="43" y="419" fill="#605474" font-size="19">管理员操作示意 · 演示版默认不连接真实支付与外部服务</text>
+  </g>
+</svg>
