@@ -12,7 +12,16 @@
 
 以下是智力数字虚拟商店的实际网站截图和商品封面，仅用于展示。开源示例不附带商品文件。
 
-![智力数字虚拟商店 H5 首页全览](docs/images/storefront-home.jpg)
+### 手机首页
+
+<img src="docs/images/storefront-mobile.jpg" width="414" alt="智力数字虚拟商店 H5 手机首页全览，含搜索、分类、服务横幅、页脚和底部导航">
+
+<details>
+<summary>查看桌面版首页</summary>
+
+![智力数字虚拟商店 H5 桌面首页](docs/images/storefront-home.jpg)
+
+</details>
 
 | 职业生涯规划报告封面 | 职业生涯规划 PPT 封面 |
 | :---: | :---: |
@@ -39,6 +48,10 @@
 ### 管理后台
 
 在 `admin` 运行 `npm ci`、`npm run dev`，打开 `http://127.0.0.1:5173/` 并用自己创建的管理员登录。默认没有管理员账号或密码。
+
+下图是开源版实际运行的管理后台。使用本地演示数据库，不包含真实用户、订单或营收。
+
+![管理员后台数据看板，含本地演示商品](docs/images/admin-dashboard.jpg)
 
 | 菜单 | 能做什么 |
 | --- | --- |
